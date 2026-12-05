@@ -53,6 +53,12 @@ function projectSnapshot(source) {
   const publicSheets = new Set(sheets.map(sheet => sheet.name));
   data.risks = source.risks.filter(row => publicSheets.has(row.sheet));
   data.bankSources = source.bankSources.map(({ name, countries, homepage, sourceId, manualOnly, researchNote }) => ({ name, countries, homepage, sourceId, manualOnly, researchNote }));
+  // Currency pages need the last collection outcome per source.
+  // Project only the status fields already displayed on the public site.
+  data.fxJobs = (source.fxJobs || [])
+    .filter(job => typeof job.bank === 'string' && typeof job.startedAt === 'string'
+      && ['成功', '失败'].includes(job.status))
+    .map(({ bank, startedAt, status }) => ({ bank, startedAt, status }));
   return data;
 }
 
@@ -115,7 +121,9 @@ const summary = {
   companies: data.companies.length,
   countries: data.countries.length,
   fx: data.fx.length,
-  latestOfficialQuote: data.fx.reduce((latest, row) => row.date > latest ? row.date : latest, ''),
+  latestOfficialQuote: data.fx.reduce((latest, row) =>
+    row.date <= fetchedAt.slice(0, 10) && row.date > latest ? row.date : latest, ''),
+  latestSourceDate: data.fx.reduce((latest, row) => row.date > latest ? row.date : latest, ''),
   marketFx: data.marketFx.length,
   dataSha256: hash(payload)
 };
