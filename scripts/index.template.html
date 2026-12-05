@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#245bff">
+  <meta name="description" content="非洲54国企业、资源、市场、薪资及货币资料索引。公开资料附来源，用户反馈独立呈现。">
+  <title>非洲经贸资料库 · Africa Business Atlas</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/atlas-visual.css">
+  <script src="assets/d3.min.js" defer></script>
+  <script src="assets/topojson.min.js" defer></script>
+  <script src="assets/world.js" defer></script>
+  <script src="assets/data.js" defer></script>
+  <script src="assets/featured-enterprises.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="header">
+    <div class="masthead wrap">
+      <a class="brand" href="#overview" aria-label="非洲经贸资料库首页"><span class="brand-mark" aria-hidden="true">非</span><span><strong>非洲经贸资料库</strong><small>AFRICA BUSINESS ATLAS</small></span></a>
+      <div class="edition"><span>公开资料 · 来源可查</span><span class="edition-tag">资料库</span></div>
+    </div>
+    <nav class="nav wrap" aria-label="主导航">
+      <a href="#overview" data-page="overview">非洲总览</a><a href="#countries" data-page="countries">国家档案</a><a href="#companies" data-page="companies">企业名录</a><a href="#resources" data-page="resources">资源分布</a><a href="#markets" data-page="markets">行业市场</a><a href="#salaries" data-page="salaries">薪资查询</a><a href="#currencies" data-page="currencies">货币汇率</a>
+    </nav>
+  </header>
+  <main id="main" class="wrap" tabindex="-1"></main>
+  <footer class="footer wrap"><div><strong>非洲经贸资料库</strong><span>建立有出处的资料索引，保留数据的时间与边界。</span></div><div class="footer-resources"><details><summary>资料</summary><div class="footer-links"><button class="text-button" data-action="methodology">来源与收录说明</button><a href="#feedback">避坑资料</a></div></details><span>最近同步（北京时间）<time datetime="{{UTC}}">{{CST}}</time>。汇率请看各条记录的报价日期。</span></div></footer>
+  <dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="eyebrow">资料详情</span><button class="close" data-action="close-dialog" aria-label="关闭详情">×</button></div><div id="dialog-content"></div></dialog>
+  <div id="map-tooltip" class="map-tooltip" hidden></div>
+</body>
+</html>
